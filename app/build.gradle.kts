@@ -52,6 +52,9 @@ dependencies {
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
     implementation(libs.androidx.compose.material)
+    implementation(libs.androidx.constraintlayout)
+    implementation(libs.androidx.datastore.core.android)
+    implementation(libs.play.services.auth)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -62,7 +65,13 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.foundation)
 
-
+    implementation(platform(libs.bom))
+    implementation(libs.postgrest.kt)
+    implementation(libs.auth.kt)
+    implementation(libs.realtime.kt)
+    implementation(libs.ktor.client.android )
+    implementation(libs.storage.kt)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
    // implementation("com.squareup.retrofit2:retrofit:2.9.0")
   //  implementation("com.squareup.retrofit2:converter-gson:2.9.0")
 }

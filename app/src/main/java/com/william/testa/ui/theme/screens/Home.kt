@@ -35,7 +35,8 @@ import com.william.testa.R
 import com.william.testa.data.Machine
 import com.william.testa.data.getMachines
 import com.william.testa.navigation.ROUT_CHAT
-import com.william.testa.navigation.ROUT_PROFILE
+import com.william.testa.navigation.ROUT_PAYMENT
+
 import com.william.testa.ui.theme.darkgreen30
 import com.william.testa.ui.theme.mycolor20
 
@@ -110,7 +111,7 @@ fun Machineitem(navController: NavHostController, item: Machine) {
                 }
 
                 IconButton(onClick = {
-                    navController.navigate(ROUT_PROFILE)
+                    navController.navigate(ROUT_PAYMENT)
                 }) {
                     Image(Icons.Default.AccountCircle, contentDescription = null)
                 }

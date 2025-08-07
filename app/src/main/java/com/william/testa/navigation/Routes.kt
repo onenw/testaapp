@@ -4,5 +4,5 @@ package com.william.testa.navigation
 
 const val ROUT_HOME = "home"
 const val ROUT_CHAT = "chat"
-const val ROUT_PROFILE = "profile"
-const val ROUT_PAYMENT = "paymentcard"
+const val ROUT_INPUT ="input_item"
+const val ROUT_PAYMENT = "payment_card"

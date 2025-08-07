@@ -9,6 +9,7 @@ import androidx.activity.enableEdgeToEdge
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 
 import androidx.compose.material3.Scaffold
@@ -34,7 +35,9 @@ class MainActivity : ComponentActivity() {
                 Scaffold(
 
                     modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    MyBottomNavApp()
+                    MyBottomNavApp(
+                        Modifier.padding(innerPadding)
+                    )
 
                 }
             }

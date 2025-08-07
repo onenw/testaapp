@@ -1,52 +1,65 @@
 package com.william.testa.ui.theme.screens
 
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.input.VisualTransformation
-import androidx.wear.compose.material.ContentAlpha
-import androidx.wear.compose.material.LocalContentAlpha
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
 import androidx.wear.compose.material.Text
 
 @Composable
-fun InputItem(
-    textFieldValue: TextFieldValue,
-    label: String,
-    onTextChange: (TextFieldValue) -> Unit,
-    modifier: Modifier = Modifier,
-    visualTransformation: VisualTransformation = VisualTransformation.None,
-    textStyle: TextStyle = MaterialTheme.typography.bodyMedium.copy(color = Color.Black),
-    keyboardType: KeyboardType = KeyboardType.Text
-) {
-    OutlinedTextField(
-        value = textFieldValue,
-        onValueChange = {onTextChange(it)},
-        keyboardOptions = KeyboardOptions(
-            keyboardType = keyboardType,
-            imeAction = ImeAction.Next
-        ),
-        textStyle = textStyle,
-        maxLines = 1,
-        singleLine = true,
-        label = {
-            CompositionLocalProvider(LocalContentAlpha provides ContentAlpha.medium) {
-                Text(
-                    text = label,
-                    style = MaterialTheme.typography.bodySmall
-                )
-            }
-        },
-        modifier = Modifier,
-        visualTransformation = visualTransformation
-    )
+fun InputItem(navController: NavHostController) {
+var cardHolderName by remember{ mutableStateOf("") }
+var cardNumber by remember {mutableStateOf("")}
+    var expiryDate by remember { mutableStateOf("") }
+    var cvc by remember { mutableStateOf("") }
+
+    Column(
+        modifier = Modifier.padding(32.dp)
+    ) {
+        PaymentCard(
+            cardHolderName = cardHolderName,
+            cardNumber = cardNumber,
+            expiryDate = expiryDate,
+            cvc = cvc
+
+        )
+        Spacer(modifier = Modifier.height(24.dp))
+        OutlinedTextField(
+            value = cardHolderName,
+            onValueChange = {cardHolderName =it},
+            label = {Text("CardHolder Name")},
+            modifier = Modifier.fillMaxWidth()
+        )
+        OutlinedTextField(
+            value = cardNumber,
+            onValueChange = {cardNumber =it},
+            label = {Text("Card Number")},
+            modifier = Modifier.fillMaxWidth()
+        )
+        OutlinedTextField(
+            value = expiryDate,
+            onValueChange = {expiryDate =it},
+            label = {Text("Expiry Date (MM/YY)")},
+            modifier = Modifier.fillMaxWidth()
+        )
+        OutlinedTextField(
+            value = cvc,
+            onValueChange = {cvc =it},
+            label = {Text("CVC")},
+            modifier = Modifier.fillMaxWidth()
+        )
+    }
+
 }
 
 

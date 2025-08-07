@@ -1,3 +1,9 @@
 <resources>
-    <string name="app_name">testa</string>
+    <string name="app_name" translatable="false">testa</string>
+
+    <string name="card_holder_name" translatable="false">Card holder name</string>
+    <string name="card_holder_number" translatable="false">Card number</string>
+    <string name="expiry_date" translatable="false">Expiry date</string>
+    <string name="cvc" translatable="false">CVC</string>
+    <string name="save" translatable="false">save</string>
 </resources>

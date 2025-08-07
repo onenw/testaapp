@@ -10,6 +10,7 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
+import androidx.wear.compose.material.Shapes
 
 private val DarkColorScheme = darkColorScheme(
     primary = mycolor20,
@@ -21,6 +22,8 @@ private val LightColorScheme = lightColorScheme(
     primary = mycolor20,
     secondary = darkgreen30,
     tertiary = Pink40
+
+
 
     /* Other default colors to override
     background = Color(0xFFFFFBFE),
@@ -56,3 +59,4 @@ fun TestaTheme(
         content = content
     )
 }
+

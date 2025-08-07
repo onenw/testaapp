@@ -21,7 +21,13 @@ fun Chat(navController: NavHostController) {
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+PaymentCard(
+    cardHolderName = "Onen William",
+    cardNumber = "1234 5678 9876 5432",
+    expiryDate = "08/28",
+    cvc = "312",
 
+)
         }
     }
 }
